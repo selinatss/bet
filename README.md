@@ -30,7 +30,7 @@ This project provides REST APIs for creating events, managing odds, placing bets
 ### 1. Clone the repository
 
 git clone https://github.com/selinatss/bet.git
-cd digital-wallet
+cd bet
 
 ### 2. Run the application
 
@@ -111,7 +111,7 @@ data:{"eventId":1,"league":"Super League","homeTeam":"Fenerbah","awayTeam":"Gala
 
 #### 3- GET /api/v1/event/bulletin/
 
-Get a of all sports events.
+Get odds of all sports events.
 
 **Response Body:**
 ```json
