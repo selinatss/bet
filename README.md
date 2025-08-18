@@ -11,7 +11,7 @@ This project provides REST APIs for creating events, managing odds, placing bets
 - User can view the betting odds changing every second.
 
 ### Bet Slip Management
-- Customers can create bet slips by selecting one or more events.
+- Customers can create bet slips by selecting an event.
 - Each bet slip includes amount and event selections.
 
 
