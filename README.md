@@ -7,7 +7,7 @@ This project provides REST APIs for creating events, managing odds, placing bets
 ### Event Management
 - User can create new sports events with teams, odds, and match start time.
 - Prevents duplicate events with the same teams and date.
-- Odds are validated using annotations (e.g., @DecimalMin, @Min).
+- Parameters are validated using annotations (e.g., @DecimalMin, @Min).
 - User can view the betting odds changing every second.
 
 ### Bet Slip Management
