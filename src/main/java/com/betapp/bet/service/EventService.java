@@ -8,12 +8,12 @@ import com.betapp.bet.entity.EventOdd;
 import com.betapp.bet.enums.Selection;
 import com.betapp.bet.repository.EventOddRepository;
 import com.betapp.bet.repository.EventRepository;
+import com.betapp.bet.utils.EventResponseConverter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Random;
 import java.util.stream.Collectors;
@@ -23,9 +23,10 @@ import java.util.stream.Collectors;
 public class EventService {
     private final EventRepository eventRepository;
     private final EventOddRepository eventOddRepository;
+    private final EventResponseConverter eventResponseConverter;
     private final Random random = new Random();
 
-    public Event createEvent(EventRequest event) {
+    public EventResponse createEvent(EventRequest event) {
         Event eventEntity = Event.builder()
                 .league(event.league())
                 .homeTeam(event.homeTeam())
@@ -37,7 +38,9 @@ public class EventService {
         eventOddRepository.save(getEventOdd(event, eventEntity, Selection.HOMEWIN));
         eventOddRepository.save(getEventOdd(event, eventEntity, Selection.DRAW));
         eventOddRepository.save(getEventOdd(event, eventEntity, Selection.AWAYWIN));
-        return eventEntity;
+
+        EventResponse eventResponse = eventResponseConverter.getEventResponse(event, eventEntity);
+        return eventResponse;
     }
 
     public List<EventResponse> getUpcomingEvents() {
@@ -68,7 +71,6 @@ public class EventService {
             double newValue = Math.max(1.01, odd.getOddsRatio() * (1 + change));
             odd.setOddsRatio(Math.round(newValue * 100.0) / 100.0);
         }
-        System.out.println("Oran güncellemesi: " + LocalDateTime.now());
         eventOddRepository.saveAll(odds);
     }
 

@@ -1,6 +1,7 @@
 package com.betapp.bet.service;
 
 import com.betapp.bet.dto.request.BetSlipRequest;
+import com.betapp.bet.dto.response.BetSlipResponse;
 import com.betapp.bet.entity.BetSlip;
 import com.betapp.bet.entity.EventOdd;
 import com.betapp.bet.repository.BetSlipRepository;
@@ -10,11 +11,14 @@ import com.betapp.bet.utils.ErrorMessages;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.OptimisticLockException;
 import lombok.RequiredArgsConstructor;
-
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import java.util.concurrent.*;
+import java.util.concurrent.TimeoutException;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
 
 @Service
 @RequiredArgsConstructor
@@ -23,13 +27,13 @@ public class BetSlipService {
     private final EventOddRepository eventOddRepository;
     private final EntityManager entityManager;
 
-    @Value("${bet.timeout-ms}")
-    private long betTimeoutMs;
+    @Value("${bet.timeout-ms:2000}")
+    long betTimeoutMs;
 
     @Transactional
-    public BetSlip createBetSlip(final BetSlipRequest betSlip, final long customerId) throws TimeoutException {
+    public BetSlipResponse createBetSlip(final BetSlipRequest betSlip, final long customerId) throws TimeoutException {
         ExecutorService executor = Executors.newSingleThreadExecutor();
-        Future<BetSlip> future = executor.submit(() -> {
+        Future<BetSlipResponse> future = executor.submit(() -> {
             EventOdd currentOdd = eventOddRepository
                     .findByEvent_IdAndBetType(betSlip.eventId(), betSlip.betType())
                     .orElseThrow(() -> new RuntimeException(ErrorMessages.INVALID_BET_TYPE));
@@ -47,7 +51,9 @@ public class BetSlipService {
             if (!currentOdd.getOddsRatio().equals(currentOddsRatio)) {
                 throw new RuntimeException(ErrorMessages.THE_ODDS_HAVE_CHANGED);
             }
-            return betSlipRepository.save(betSlipEntity);
+            BetSlip savedBetSlip = betSlipRepository.save(betSlipEntity);
+            return new BetSlipResponse(savedBetSlip.getEventId(), savedBetSlip.getBetType(),
+                    savedBetSlip.getCustomerId(), savedBetSlip.getMultipleCount(),savedBetSlip.getAmount());
         });
 
         try {

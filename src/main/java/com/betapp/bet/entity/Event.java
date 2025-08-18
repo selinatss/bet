@@ -1,8 +1,16 @@
 package com.betapp.bet.entity;
 
-import jakarta.persistence.*;
-import lombok.*;
-
+import jakarta.persistence.Id;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Table;
+import jakarta.persistence.UniqueConstraint;
+import lombok.Getter;
+import lombok.Setter;
+import lombok.Builder;
+import lombok.NoArgsConstructor;
+import lombok.AllArgsConstructor;
 import java.time.LocalDateTime;
 
 
@@ -12,20 +20,18 @@ import java.time.LocalDateTime;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
+@Table( uniqueConstraints = @UniqueConstraint(
+                columnNames = {"homeTeam", "awayTeam", "matchStartTime"}))
 public class Event {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false)
     private String league;
 
-    @Column(nullable = false)
     private String homeTeam;
 
-    @Column(nullable = false)
     private String awayTeam;
 
-    @Column(nullable = false)
     private LocalDateTime matchStartTime;
 }

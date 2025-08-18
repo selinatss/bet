@@ -2,8 +2,8 @@ package com.betapp.bet.controller;
 
 import com.betapp.bet.dto.request.EventRequest;
 import com.betapp.bet.dto.response.EventResponse;
-import com.betapp.bet.entity.Event;
 import com.betapp.bet.service.EventService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -20,11 +20,11 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/v1/event")
 @RequiredArgsConstructor
-public class EventControllerSSE {
+public class EventController {
     private final EventService eventService;
 
     @PostMapping
-    public ResponseEntity<Event> createEvent(@RequestBody EventRequest event) {
+    public ResponseEntity<EventResponse> createEvent(@RequestBody @Valid final EventRequest event) {
         return ResponseEntity.ok(eventService.createEvent(event));
     }
 

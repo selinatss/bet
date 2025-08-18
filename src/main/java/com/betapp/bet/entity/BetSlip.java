@@ -1,13 +1,14 @@
 package com.betapp.bet.entity;
 
 import com.betapp.bet.enums.Selection;
-import jakarta.persistence.*;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
 
-import java.math.BigDecimal;
-import java.util.Date;
 
 @Entity
 @Getter
@@ -18,18 +19,13 @@ public class BetSlip {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false)
     private long eventId;
 
-    @Column(nullable = false)
     private Selection betType;
 
-    @Column(nullable = false)
     private long customerId;
 
-    @Column(nullable = false)
     private int multipleCount;
 
-    @Column(nullable = false)
     private double amount;
 }

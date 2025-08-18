@@ -6,6 +6,5 @@ import org.springframework.stereotype.Repository;
 
 
 @Repository
-public interface BetSlipRepository extends JpaRepository<BetSlip, Long> {
-}
+public interface BetSlipRepository extends JpaRepository<BetSlip, Long> {}
 
